@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument: Telescope Market (concept)</title>
+<meta name="description" content="Simulated views, condition, size and price of a second-hand instrument. A concept site for a fictional shop.">
+<meta name="theme-color" content="#e9eef6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%2305070d' stroke='%231a2233' stroke-width='5'/><circle cx='16' cy='16' r='4' fill='%23f0e6cf'/></svg>">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="product.js"></script>
+</head>
+<body data-page="product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <button type="button" class="opener" popovertarget="directory" aria-label="Menu: site directory"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <p class="logo"><a href="./">Telescope Market</a></p>
+  <p class="concept">Concept<span> site, fictional shop</span></p>
+  <form class="search" role="search" action="./"><input type="search" name="q" aria-label="Search the shop" placeholder="Search, e.g. ridge or 10x50…" maxlength="60" autocomplete="off"><button aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+  <nav aria-label="Main">
+    <a class="wide" href="./">Shop</a>
+    <a class="wide" href="compare.html">Compare</a>
+    <a class="wide" href="sell.html">Sell yours</a>
+    <a class="basket" href="basket.html">Basket (0)</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap missing" id="missing" hidden><div class="block">
+    <h1>This instrument is not in the catalogue</h1>
+    <p>The address may be incomplete.</p>
+    <a class="button" href="./">See all instruments</a>
+  </div></div>
+  <div id="product" hidden>
+    <div class="wrap product">
+      <p class="back"><a class="plain" id="back" href="./">Back to the instruments</a></p>
+      <div class="block stage" id="picture"></div>
+      <div class="block buy">
+        <span class="tag" id="grade"></span>
+        <h1 id="name" tabindex="-1"></h1>
+        <p class="specs" id="kind"></p>
+        <p class="about" id="about"></p>
+        <p class="price" id="price"></p>
+        <p class="actions"><button type="button" class="button" id="add">Add to basket</button><a class="second" id="compare" href="compare.html">Compare with similar</a></p>
+        <p id="added" role="status" hidden>In your basket. <a href="basket.html">Go to the basket</a></p>
+        <p class="hint">Only one is available. This is a demo shop, so nothing is reserved or sold.</p>
+      </div>
+    </div>
+    <section class="wrap"><div class="block night viewer">
+      <div id="eyepiece"></div>
+      <div>
+        <h2 id="view-title" tabindex="-1">What you would see</h2>
+        <form class="views" id="targets" aria-labelledby="view-title"></form>
+      </div>
+      <p class="simulated"><strong>Simulated view.</strong> <span id="note"></span></p>
+    </div></section>
+    <section class="wrap">
+      <div class="row two">
+        <div class="tile"><h2 id="details" tabindex="-1">Condition</h2><p class="wear" id="wear"></p><a class="second" href="./#condition">See the condition grades</a></div>
+        <div class="tile"><h2 id="size" tabindex="-1">Size</h2><p>Drawn to scale next to a person 1.70 m tall.</p><div id="drawing"></div></div>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </section>
+    <section class="wrap">
+      <h2 id="near-title" tabindex="-1">Similar instruments</h2>
+      <ul class="shelf" id="near"></ul>
+    </section>
+  </div>
+  <noscript><p class="wrap">This page needs JavaScript. Please turn it on.</p></noscript>
+</main>
+<footer class="wrap">
+  <p>Telescope Market is a concept. The shop, instruments and prices are fictional, and nothing is for sale.</p>
+  <p id="credits" tabindex="-1">Photos, cropped and recoloured:
+    <a href="https://commons.wikimedia.org/w/index.php?curid=105213664">Moon</a> by Harvey K, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=4791264">Saturn</a> by ESO, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=32799232">Jupiter</a> by NASA, ESA and A. Simon, public domain;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=32082396">Andromeda</a> by Bob Familiar, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, with its faint outer glow drawn in.</p>
+</footer>
+</body>
+</html>

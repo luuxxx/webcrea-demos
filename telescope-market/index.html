@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telescope Market: second-hand telescopes and binoculars (concept)</title>
+<meta name="description" content="Pick what you want to see tonight and compare the simulated view through second-hand telescopes and binoculars. A concept site for a fictional shop.">
+<meta name="theme-color" content="#e9eef6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%2305070d' stroke='%231a2233' stroke-width='5'/><circle cx='16' cy='16' r='4' fill='%23f0e6cf'/></svg>">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="home.js"></script>
+<script type="module" src="sidebar.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <button type="button" class="opener" popovertarget="directory" aria-label="Menu: site directory"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <p class="logo"><a href="./">Telescope Market</a></p>
+  <p class="concept">Concept<span> site, fictional shop</span></p>
+  <div class="search" role="search"><input form="picker" type="search" name="q" aria-label="Search the shop" placeholder="Search, e.g. ridge or 10x50…" maxlength="60" autocomplete="off"><button form="picker" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Main">
+    <a class="wide" href="./" aria-current="page">Shop</a>
+    <a class="wide" href="compare.html">Compare</a>
+    <a class="wide" href="sell.html">Sell yours</a>
+    <a class="basket" href="basket.html">Basket (0)</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <form class="block night band" id="picker">
+      <div><h1 id="question" tabindex="-1">What do you want to see tonight?</h1>
+      <p>Pick a target. Each article shows the view you would get.</p></div>
+      <div class="targets" role="radiogroup" aria-labelledby="question">
+        <label><input type="radio" name="see" value="moon"><img src="img/moon.webp" alt="" width="560" height="560"><span>The Moon</span></label>
+        <label><input type="radio" name="see" value="saturn" checked><img src="img/saturn.webp" alt="" width="400" height="400"><span>Saturn</span></label>
+        <label><input type="radio" name="see" value="jupiter"><img src="img/jupiter.webp" alt="" width="400" height="400"><span>Jupiter</span></label>
+        <label><input type="radio" name="see" value="andromeda"><img src="img/andromeda-photo.webp" alt="" width="320" height="320"><span>Andromeda</span></label>
+      </div>
+    </form>
+  </div>
+  <section class="wrap results" aria-labelledby="results-title">
+    <nav class="chips" aria-label="Departments">
+      <a href="?type=">All articles</a>
+      <a href="?type=refractor">Lens telescopes</a>
+      <a href="?type=reflector">Mirror telescopes</a>
+      <a href="?type=binoculars">Binoculars</a>
+      <a href="?level=beginner">For beginners</a>
+      <a href="?budget=100">Under €100</a>
+      <a href="?condition=like+new">Like new</a>
+    </nav>
+    <div class="intro">
+      <h2 id="results-title" aria-live="polite" tabindex="-1">Saturn through 24 used instruments</h2>
+      <p><strong>Simulated views.</strong> <span id="note"></span></p>
+    </div>
+    <button type="button" class="second toggle" id="toggle" aria-expanded="false" aria-controls="filters">Filter and sort</button>
+    <div class="filters" id="filters">
+      <label><span>Budget: <output id="budget-text" for="budget">any</output></span> <input form="picker" type="range" name="budget" id="budget" min="50" max="1200" step="50" value="1200"></label>
+      <label>Type <select form="picker" name="type"><option value="">Any type</option><option value="telescopes">All telescopes</option><option value="refractor">Refractors (lens)</option><option value="reflector">Reflectors (mirror)</option><option value="binoculars">Binoculars</option></select></label>
+      <label>Level <select form="picker" name="level"><option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+      <label>Condition <select form="picker" name="condition"><option value="">Any condition</option><option value="like new">Like new</option><option value="good">Good</option><option value="fair">Fair</option></select></label>
+      <label>Sort by <select form="picker" name="sort"><option value="">Suggested</option><option value="view">Best view</option><option value="cheap">Price, low to high</option><option value="expensive">Price, high to low</option></select></label>
+      <button type="button" class="plain clear" id="clear" hidden>Clear filters</button>
+    </div>
+    <div class="block empty" id="empty" hidden>
+      <h3>Change one filter to see instruments again</h3>
+      <div id="rescues"></div>
+    </div>
+    <ul class="shelf" id="instruments"></ul>
+    <div class="tray" id="tray" hidden><p id="tray-text" aria-live="polite"></p><a class="button" id="tray-go">Compare them</a><button type="button" class="plain" id="tray-clear">Clear</button></div>
+    <noscript><p>The simulated views need JavaScript. Please turn it on to compare instruments.</p></noscript>
+  </section>
+  <section class="wrap">
+    <h2 id="first" tabindex="-1">Your first instrument</h2>
+    <div class="row">
+      <div class="tile"><div class="picture"><img src="img/items/field-130.webp" alt="" width="720" height="720" loading="lazy"></div><h3>For the Moon and planets</h3><p>Choose a telescope at least 70 mm wide. It shows craters on the Moon and the rings of Saturn. A 130 mm mirror costs more and shows finer detail.</p><a class="second" href="?type=telescopes&amp;level=beginner">Show beginner telescopes</a></div>
+      <div class="tile"><div class="picture"><img src="img/items/dusk-10x50.webp" alt="" width="720" height="720" loading="lazy"></div><h3>For Andromeda and wide views</h3><p>Choose binoculars. They take in a large piece of sky, which a big, faint galaxy needs. There is nothing to set up, and they work in daylight too.</p><a class="second" href="?type=binoculars">Show binoculars</a></div>
+      <div class="tile"><div class="picture"><img src="img/items/ridge-127.webp" alt="" width="720" height="720" loading="lazy"></div><h3>For a balcony or a small car</h3><p>Choose a Ridge. Its mirrors fold the light inside the tube, so the telescope is much shorter than others of the same power.</p><a class="second" href="?q=ridge">Show Ridge telescopes</a></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2 id="condition" tabindex="-1">Condition grades</h2>
+    <div class="row">
+      <div class="tile"><h3 class="tag">Like new</h3><p>No marks on the lens or mirror. The tube may show light handling. Every original part is included.</p></div>
+      <div class="tile"><h3 class="tag">Good</h3><p>A few scratches on the tube or mount. The lens or mirror is clean, and the view is not affected.</p></div>
+      <div class="tile"><h3 class="tag">Fair</h3><p>Visible wear, and sometimes a replaced part. Small marks on the lens or mirror can soften the image a little. The simulated views do not include this.</p></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="block night method">
+      <h2 id="views" tabindex="-1">How the views are calculated</h2>
+      <p>The size of the image comes from the magnification, which depends on the telescope and the eyepiece sold with it. The sharpness comes from the width of the lens or mirror, with a little blur added for the air on a steady night.</p>
+      <p>Your own view will change with the weather, your eyesight and how well the instrument is set up. Andromeda needs a dark sky, away from city lights.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2 id="questions" tabindex="-1">Common questions</h2>
+    <div class="row two questions">
+      <details><summary>Will I see the colours from the photos?</summary><p>On planets, some of them. Saturn looks pale yellow, and Jupiter has cream and brown bands. Galaxies look grey, because the eye barely sees colour in dim light.</p></details>
+      <details><summary>Can I use a telescope in a city?</summary><p>Yes, for the Moon, Saturn and Jupiter. They stay easy to see under street lights. For Andromeda, drive out to a dark place.</p></details>
+      <details><summary>What does 10×50 mean on binoculars?</summary><p>The first number is the magnification: 10 times. The second is the width of each front lens: 50 mm. Wider lenses collect more light.</p></details>
+      <details><summary>Is more magnification always better?</summary><p>No. Past about twice the width of the telescope in millimetres, the image gets bigger but not clearer. A 70 mm telescope stops being useful at around 140×.</p></details>
+      <details><summary>Do the telescopes come with eyepieces?</summary><p>Yes, two or three depending on the model. The simulated views only use the eyepieces sold with each telescope.</p></details>
+      <details><summary>Can I look at the Sun?</summary><p>Never without a certified solar filter fixed over the front of the instrument. Even a short look can damage your eyes for good.</p></details>
+      <details><summary>Can I buy these instruments?</summary><p>No. Telescope Market is a design concept. The instruments do not exist, and the site takes no payment.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Telescope Market is a concept. The shop, instruments and prices are fictional, and nothing is for sale.</p>
+  <p id="credits" tabindex="-1">Photos, cropped and recoloured:
+    <a href="https://commons.wikimedia.org/w/index.php?curid=105213664">Moon</a> by Harvey K, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=4791264">Saturn</a> by ESO, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=32799232">Jupiter</a> by NASA, ESA and A. Simon, public domain;
+    <a href="https://commons.wikimedia.org/w/index.php?curid=32082396">Andromeda</a> by Bob Familiar, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, with its faint outer glow drawn in.</p>
+</footer>
+</body>
+</html>
