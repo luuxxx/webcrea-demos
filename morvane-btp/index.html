@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morvane BTP&nbsp;: terrassement, réseaux et voirie (concept)</title>
+<meta name="description" content="Terrassement, réseaux et voirie pour les maisons individuelles et les petits immeubles. Site concept, entreprise fictive.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<button id="ouvre-menu" class="barre-bouton" type="button" popovertarget="menu" aria-label="Ouvrir le plan du site">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg>
+</button>
+<nav id="menu" popover aria-label="Plan du site">
+  <button class="barre-bouton" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le plan du site" autofocus>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
+  </button>
+  <p>Plan du site</p>
+  <ul>
+    <li><a class="page" href="#accueil" aria-current="page">Accueil</a>
+      <ul><li><a href="#metiers">Nos métiers</a></li><li><a href="#chantiers">Chantiers</a></li><li><a href="#deroulement">Déroulement</a></li><li><a href="#devis">Demander un devis</a></li></ul></li>
+    <li><a class="page" href="chantier-allee.html">Allée en enrobé</a>
+      <ul><li><a href="chantier-allee.html#probleme">Problème</a></li><li><a href="chantier-allee.html#travaux">Travaux</a></li></ul></li>
+    <li><a class="page" href="chantier-raccordement.html">Raccordement de maisons</a>
+      <ul><li><a href="chantier-raccordement.html#probleme">Problème</a></li><li><a href="chantier-raccordement.html#travaux">Travaux</a></li></ul></li>
+    <li><a class="page" href="chantier-fondations.html">Fondations de maison</a>
+      <ul><li><a href="chantier-fondations.html#probleme">Problème</a></li><li><a href="chantier-fondations.html#travaux">Travaux</a></li></ul></li>
+  </ul>
+</nav>
+<div class="barre" aria-hidden="true"><span id="repere">Accueil</span></div>
+
+<header class="entete">
+  <a class="marque" href="#accueil" translate="no">Morvane BTP</a>
+  <p class="concept">Concept<span>, entreprise fictive</span></p>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section class="hero" id="accueil" tabindex="-1">
+  <div class="hero-texte">
+    <h1>Nous préparons le terrain où vous allez construire.</h1>
+    <p>Terrassement, réseaux et voirie pour les maisons individuelles et les petits immeubles.</p>
+    <div class="actions">
+      <a class="bouton" href="#devis">Demander un devis</a>
+      <a class="tel" href="tel:+33199001234">01 99 00 12 34</a>
+    </div>
+  </div>
+
+  <div class="piste" id="piste" role="img" aria-label="Un camion-benne jaune vide des gravats au bord de la route.">
+    <canvas id="gravats"></canvas>
+    <!-- Repère du dessin : le sol est à y = 0, le camion regarde vers la gauche. Sans JavaScript, il est garé benne baissée. -->
+    <svg viewBox="0 -490 760 490" aria-hidden="true">
+      <defs>
+        <g id="roue">
+          <circle class="plein" r="41"/><circle r="26"/><circle class="fin" r="17"/>
+          <g class="plein"><circle cy="-21.5" r="2"/><circle cx="18.6" cy="-10.8" r="2"/><circle cx="18.6" cy="10.8" r="2"/><circle cy="21.5" r="2"/><circle cx="-18.6" cy="10.8" r="2"/><circle cx="-18.6" cy="-10.8" r="2"/></g>
+          <path class="fin" d="M0-17V-8M0 17V8M-17 0H-8M17 0H8"/><circle r="8"/><circle class="plein" r="2"/>
+        </g>
+      </defs>
+
+      <g id="camion">
+        <g id="caisse">
+          <!-- Vérin télescopique, derrière la benne -->
+          <g id="verin"><path stroke-width="17" d="M206-92V-196"/><path stroke-width="12"/><path stroke-width="8"/><path stroke-width="4"/></g>
+          <!-- Châssis, réservoir, coffre de batteries, feu arrière -->
+          <path d="M150-94H534V-76H150Z"/><path class="fin" d="M150-89H534"/><path d="M518-76H532V-48H526V-70H518Z"/><rect x="527" y="-91" width="8" height="13"/>
+          <rect x="184" y="-76" width="82" height="42" rx="7"/><path class="fin" d="M204-76V-34M246-76V-34"/><rect x="216" y="-81" width="14" height="5"/>
+          <rect x="276" y="-76" width="58" height="34"/><path class="fin" d="M284-66H326M284-59H326M284-52H326"/>
+          <path class="garde" d="M349-46A51 51 0 0 1 386-90H504A51 51 0 0 1 541-46"/>
+          <!-- Admission d’air derrière la cabine -->
+          <path d="M178-94V-236Q178-244 184-244H188Q194-244 194-238V-94Z"/><path class="fin" d="M181-232H191M181-226H191M181-220H191M181-214H191"/>
+
+          <!-- Benne : pivote autour de l’axe arrière (525, -100) -->
+          <g id="benne">
+            <g id="porte"><path class="jaune" d="M539-212H549L551-104H540Z"/></g>
+            <path d="M216-104H532V-95H216Z"/>
+            <path class="jaune" d="M200-104L196-250L150-266V-274H206L214-214H540V-104Z"/>
+            <path class="fin" d="M150-268H200L208-206H540M200-113H540M232-206V-113M244-206V-113M496-206V-113M508-206V-113"/>
+            <text x="370" y="-145" text-anchor="middle" textLength="216" font-size="42">MORVANE</text>
+            <circle cx="541" cy="-209" r="5"/>
+          </g>
+          <path d="M514-94H536L530-107H520Z"/><circle cx="525" cy="-100" r="4"/>
+
+          <!-- Cabine avancée -->
+          <path class="plein" d="M58-60A54 54 0 0 1 166-52V-46H58Z"/>
+          <path d="M172-52V-246Q172-262 156-262H72Q54-262 49-246L25-164Q20-148 20-134V-76H60A54 54 0 0 1 166-52Z"/>
+          <path class="fin" d="M52-252H171M70-246L50-164V-112Q62-100 66-92M152-246V-92M50-150H152M160-236V-104M20-108H56Q61-92 58-76"/>
+          <path d="M52-240Q54-246 60-246H67L45-160H29Z"/>
+          <path d="M75-240H140Q146-240 146-234V-168Q146-162 140-162H60Q55-162 56-167Z"/><path class="fin" d="M98-232L84-182M108-232L88-162"/>
+          <rect x="122" y="-146" width="22" height="6" rx="3"/>
+          <path class="garde" d="M58-60A54 54 0 0 1 166-52"/>
+          <path d="M14-78H58V-62Q56-54 57-42H22Q12-42 12-52V-72Q12-78 14-78Z"/><path d="M13-73H36Q40-73 39-68L37-62H12"/><path class="fin" d="M43-73H52V-63H43ZM24-50H50"/>
+          <path d="M57-262Q40-262 34-248L44-245Q48-254 60-254Z"/>
+          <path class="fin" d="M54-236L28-232M46-196L28-192"/><rect x="16" y="-238" width="15" height="50" rx="5"/>
+          <rect x="106" y="-268" width="30" height="6"/><path d="M110-268V-276Q110-282 116-282H126Q132-282 132-276V-268Z"/>
+        </g>
+        <use class="roue" href="#roue" transform="translate(112 -41)"/>
+        <use class="roue" href="#roue" transform="translate(400 -41)"/>
+        <use class="roue" href="#roue" transform="translate(490 -41)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="sol">
+    <ul aria-label="Nos trois métiers, de la surface vers la profondeur">
+      <li>Voirie et enrobés</li>
+      <li>Réseaux et canalisations</li>
+      <li>Terrassement et fondations</li>
+    </ul>
+    <button id="lecture" type="button" hidden>Pause</button>
+  </div>
+</section>
+
+<section class="bloc" id="metiers" tabindex="-1">
+  <h2>Nos métiers, couche par couche</h2>
+  <p class="intro">Une allée, un tuyau et une fondation se construisent dans le même sol. Nous faisons les trois avec la même équipe.</p>
+  <div class="descente">
+    <div class="forage" aria-hidden="true"><div></div></div>
+    <div class="metiers-liste">
+    <article class="metier">
+      <div class="metier-texte">
+        <h3>Voirie et enrobés</h3>
+        <p>Pour une allée, une cour ou un parking, nous compactons une couche de graviers, puis nous étalons l’enrobé à chaud.</p>
+        <ul><li>Enrobé noir ou rouge</li><li>Bordures et caniveaux</li><li>Reprise de trottoir après travaux</li></ul>
+      </div>
+      <div class="couche couche-1" aria-hidden="true"></div>
+    </article>
+    <article class="metier">
+      <div class="metier-texte">
+        <h3>Réseaux et canalisations</h3>
+        <p>Chaque tuyau repose sur un lit de sable. Un grillage de couleur, posé au-dessus, prévient ceux qui creuseront plus tard.</p>
+        <ul><li>Raccordement à l’eau potable</li><li>Eaux usées et eaux de pluie</li><li>Gaines pour l’électricité et la fibre</li></ul>
+      </div>
+      <div class="couche couche-2" aria-hidden="true"></div>
+    </article>
+    <article class="metier">
+      <div class="metier-texte">
+        <h3>Terrassement et fondations</h3>
+        <p>Nous retirons la terre végétale, nous creusons à la profondeur prévue et nos camions évacuent les déblais.</p>
+        <ul><li>Plateforme de maison</li><li>Fouilles de fondations</li><li>Drainage au pied des murs</li></ul>
+      </div>
+      <div class="couche couche-3" aria-hidden="true"></div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="chantiers" tabindex="-1">
+  <h2>Trois exemples de chantiers</h2>
+  <p class="intro">Ces chantiers sont fictifs. Ils montrent le type de travaux que l’entreprise prendrait en charge.</p>
+  <div class="chantiers">
+    <article>
+      <svg viewBox="0 0 480 300" aria-hidden="true"><path d="M338 196V126H448V196Z"/><path d="M324 130L393 78L462 130Z"/><path d="M356 196V156H380V196M402 148H430V172H402Z"/><path class="jaune" d="M12 160L322 190V200L12 170Z"/><path d="M12 170L322 200V228L12 198Z"/><path class="grains" d="M18 176.0h.01M22.3 187.4h.01M26.6 181.8h.01M30.9 193.3h.01M35.2 187.7h.01M39.5 182.1h.01M43.8 193.5h.01M48.099999999999994 187.9h.01M52.4 182.4h.01M56.699999999999996 193.8h.01M61 188.2h.01M65.3 182.6h.01M69.6 194.0h.01M73.9 188.5h.01M78.19999999999999 182.9h.01M82.5 194.3h.01M86.8 188.7h.01M91.1 183.1h.01M95.39999999999999 194.6h.01M99.7 189.0h.01M104 200.4h.01M108.3 194.8h.01M112.6 189.2h.01M116.89999999999999 200.7h.01M121.19999999999999 195.1h.01M125.5 189.5h.01M129.8 200.9h.01M134.1 195.3h.01M138.39999999999998 189.8h.01M142.7 201.2h.01M147 195.6h.01M151.29999999999998 190.0h.01M155.6 201.4h.01M159.9 195.9h.01M164.2 190.3h.01M168.5 201.7h.01M172.79999999999998 196.1h.01M177.1 207.5h.01M181.4 202.0h.01M185.7 196.4h.01M190 207.8h.01M194.29999999999998 202.2h.01M198.6 196.6h.01M202.9 208.1h.01M207.2 202.5h.01M211.5 196.9h.01M215.79999999999998 208.3h.01M220.1 202.7h.01M224.39999999999998 197.2h.01M228.7 208.6h.01M233 203.0h.01M237.29999999999998 197.4h.01M241.6 208.8h.01M245.89999999999998 203.3h.01M250.2 214.7h.01M254.5 209.1h.01M258.79999999999995 203.5h.01M263.1 214.9h.01M267.4 209.4h.01M271.7 203.8h.01M276 215.2h.01M280.3 209.6h.01M284.59999999999997 204.0h.01M288.9 215.5h.01M293.2 209.9h.01M297.5 204.3h.01M301.8 215.7h.01M306.09999999999997 210.1h.01M310.4 204.6h.01M314.7 216.0h.01"/><path d="M322 190V214H338V196M326 196V208H334V196"/><path d="M0 260H480"/><path class="fin" d="M0 258l30-30M14 258l30-30M28 258l30-30M42 258l30-30M56 258l30-30M70 258l30-30M84 258l30-30M98 258l30-30M112 258l30-30M126 258l30-30M140 258l30-30M154 258l30-30M168 258l30-30M182 258l30-30M196 258l30-30M210 258l30-30M224 258l30-30M238 258l30-30M252 258l30-30M266 258l30-30M280 258l30-30M294 258l30-30M308 258l30-30M322 258l30-30M336 258l30-30M350 258l30-30M364 258l30-30M378 258l30-30M392 258l30-30M406 258l30-30M420 258l30-30M434 258l30-30M448 258l30-30M462 258l18-18M476 258l4-4"/><path d="M120 60l-10 26M170 50l-10 26M220 70l-10 26M70 80l-10 26M260 100l-10 26"/></svg>
+      <h3><a href="chantier-allee.html">Une allée de 120&nbsp;m²</a></h3>
+      <dl>
+        <dt>Problème</dt><dd>L’eau de pluie descendait l’allée en terre et entrait dans le garage.</dd>
+        <dt>Travaux</dt><dd>Décaissement de 30&nbsp;cm, graviers compactés, enrobé noir et caniveau devant la porte.</dd>
+        <dt>Durée</dt><dd>6&nbsp;jours</dd>
+      </dl>
+    </article>
+    <article>
+      <svg viewBox="0 0 480 300" aria-hidden="true"><path d="M28 130V60H138V130Z"/><path d="M14 64L83 12L152 64Z"/><path d="M46 130V90H70V130M92 82H120V106H92Z"/><path d="M196 130V60H306V130Z"/><path d="M182 64L251 12L320 64Z"/><path d="M214 130V90H238V130M260 82H288V106H260Z"/><path d="M0 130H480"/><path class="jaune" d="M380 130H440V138H380Z"/><path d="M90 130V206M258 130V206M76 206H480M76 222H480M76 206V222"/><path class="fin" d="M76 214H480" stroke-dasharray="18 5 4 5"/><path d="M110 200V228H122V200ZM280 200V228H292V200ZM404 200V228H416V200Z"/><path class="fin" d="M60 176H480" stroke-dasharray="10 5"/><path class="fin" d="M0 298l58-58M14 298l58-58M28 298l58-58M42 298l58-58M56 298l58-58M70 298l58-58M84 298l58-58M98 298l58-58M112 298l58-58M126 298l58-58M140 298l58-58M154 298l58-58M168 298l58-58M182 298l58-58M196 298l58-58M210 298l58-58M224 298l58-58M238 298l58-58M252 298l58-58M266 298l58-58M280 298l58-58M294 298l58-58M308 298l58-58M322 298l58-58M336 298l58-58M350 298l58-58M364 298l58-58M378 298l58-58M392 298l58-58M406 298l58-58M420 298l58-58M434 298l46-46M448 298l32-32M462 298l18-18M476 298l4-4"/><path class="fin" d="M0 240H480"/></svg>
+      <h3><a href="chantier-raccordement.html">Deux maisons à raccorder</a></h3>
+      <dl>
+        <dt>Problème</dt><dd>Les maisons neuves se trouvaient à 45&nbsp;m des réseaux, de l’autre côté d’un chemin.</dd>
+        <dt>Travaux</dt><dd>Une tranchée pour les deux maisons, pose des canalisations, puis remise en état du chemin.</dd>
+        <dt>Durée</dt><dd>9&nbsp;jours</dd>
+      </dl>
+    </article>
+    <article>
+      <svg viewBox="0 0 480 300" aria-hidden="true"><path class="fin" d="M110 60L480 150" stroke-dasharray="12 6"/><path d="M0 60H110L190 150H216V236H276V150H384V236H444V150H480V320H0Z"/><path class="fin" d="M-14 252h34M42 252h34M98 252h34M154 252h34M210 252h34M266 252h34M322 252h34M378 252h34M434 252h34M14 265h34M70 265h34M126 265h34M182 265h34M238 265h34M294 265h34M350 265h34M406 265h34M462 265h34M-14 278h34M42 278h34M98 278h34M154 278h34M210 278h34M266 278h34M322 278h34M378 278h34M434 278h34M14 291h34M70 291h34M126 291h34M182 291h34M238 291h34M294 291h34M350 291h34M406 291h34M462 291h34"/><path class="fin" d="M0 84l24-24M20 90l30-30M50 86l26-26M76 86l26-26"/><path d="M236 214V112H256V214ZM404 214V112H424V214Z"/><path class="jaune" d="M218 212H274V235H218ZM386 212H442V235H386Z"/><circle cx="202" cy="170" r="9"/><circle class="fin" cx="202" cy="170" r="4"/></svg>
+      <h3><a href="chantier-fondations.html">Les fondations d’une maison</a></h3>
+      <dl>
+        <dt>Problème</dt><dd>Le terrain descendait de 1,40&nbsp;m et l’argile gonflait après chaque pluie.</dd>
+        <dt>Travaux</dt><dd>Plateforme à plat, fouilles descendues à 1,20&nbsp;m et drain au pied du talus.</dd>
+        <dt>Durée</dt><dd>12&nbsp;jours</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="bloc sombre" id="deroulement" tabindex="-1">
+  <h2>Le déroulement d’un chantier</h2>
+  <ol>
+    <li><h3>Visite du terrain</h3><p>Nous mesurons, nous regardons l’accès des camions et la nature du sol.</p></li>
+    <li><h3>Devis détaillé</h3><p>Vous le recevez sous 10&nbsp;jours, avec les quantités et le prix de chaque poste.</p></li>
+    <li><h3>Plans des réseaux</h3><p>Avant de creuser, nous demandons où passent l’eau, le gaz et l’électricité.</p></li>
+    <li><h3>Travaux</h3><p>Une seule personne suit le chantier du premier au dernier jour, et vous avez son numéro.</p></li>
+    <li><h3>Réception</h3><p>Vous faites le tour avec nous. Ce qui doit être repris est noté, puis corrigé.</p></li>
+  </ol>
+</section>
+
+<section class="bloc devis" id="devis" tabindex="-1">
+  <div>
+    <h2>Demander un devis</h2>
+    <p class="intro">Quatre réponses suffisent pour préparer la visite du terrain.</p>
+    <p>Vous préférez le téléphone&nbsp;? <a class="tel" href="tel:+33199001234">01 99 00 12 34</a>, du lundi au vendredi, de 7&nbsp;h&nbsp;30 à 17&nbsp;h&nbsp;30.</p>
+    <p class="note">Formulaire de démonstration&nbsp;: rien n’est envoyé ni enregistré. Le numéro est fictif.</p>
+  </div>
+  <form id="formulaire" novalidate>
+    <p><label for="travaux">Type de travaux</label>
+      <select id="travaux" name="travaux" required aria-describedby="e-travaux" data-erreur="Choisissez un type de travaux.">
+        <option value="">Choisir dans la liste</option><option>Voirie et enrobés</option><option>Réseaux et canalisations</option><option>Terrassement et fondations</option>
+      </select><span class="erreur" id="e-travaux"></span></p>
+    <p><label for="commune">Commune du chantier</label>
+      <input id="commune" name="commune" type="text" required maxlength="80" autocomplete="address-level2" aria-describedby="e-commune" data-erreur="Écrivez le nom de la commune."><span class="erreur" id="e-commune"></span></p>
+    <p><label for="surface">Surface en m²</label>
+      <input id="surface" name="surface" type="number" required min="1" max="100000" inputmode="numeric" aria-describedby="e-surface" data-erreur="Écrivez un nombre entier de m², par exemple 120."><span class="erreur" id="e-surface"></span></p>
+    <p><label for="date">Date souhaitée</label>
+      <input id="date" name="date" type="date" required aria-describedby="e-date" data-erreur="Choisissez une date à partir d’aujourd’hui."><span class="erreur" id="e-date"></span></p>
+    <button class="bouton" disabled>Voir ma demande</button>
+    <noscript><p>Ce formulaire a besoin de JavaScript.</p></noscript>
+    <p id="retour" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><strong>Morvane BTP</strong> est une entreprise fictive. Ce site est un concept de portfolio.</p>
+  <p>Dessins réalisés pour ce site. Police Overpass.</p>
+</footer>
+<script src="js/camion.js"></script>
+<script src="js/barre.js"></script>
+<script src="js/devis.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helios: solar power, collected in orbit</title>
+<meta name="description" content="Helios is a fictional company building a station that gathers sunlight in orbit and beams the energy to receivers on the ground. Concept project.">
+<meta name="theme-color" content="#dde1e3">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- La police ne bloque jamais l'affichage du texte -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css">
+<!-- Cache l'image fixe le temps que la 3D démarre ; elle revient seule si la 3D ne démarre pas -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce), (max-height: 499px)').matches) { const c = document.documentElement.classList; c.add('waiting'); setTimeout(() => c.remove('waiting'), 3000); }</script>
+<script defer src="js/station.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/bar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar">
+  <button class="bar-button" type="button" aria-expanded="false" aria-controls="directory"><span class="bar-icon" aria-hidden="true"></span><span class="bar-label">Menu</span></button>
+  <p class="bar-now" aria-hidden="true"></p>
+  <nav class="directory" id="directory" aria-label="Site directory">
+    <p class="directory-page">Home</p>
+    <ul>
+      <li><a href="#top">Station</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#technology">Technology</a>
+        <ol>
+          <li><a href="#mirrors">Mirrors</a></li>
+          <li><a href="#receiver">Receiver</a></li>
+          <li><a href="#ground">Ground link</a></li>
+        </ol>
+      </li>
+      <li><a href="#launch-plan">Launch plan</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="directory-note">Concept project</p>
+  </nav>
+</div>
+
+<header class="header wrap">
+  <a class="logo" href="#top" translate="no">Helios</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#mission">Mission</a>
+    <a href="#technology">Technology</a>
+    <a href="#launch-plan">Launch plan</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="sequence">
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1>Solar power, <br>collected in&nbsp;orbit.</h1>
+        <p class="lead">Helios is building a station that gathers sunlight in orbit and beams the energy to receivers on the ground.</p>
+        <a class="button" href="#technology">See how it works</a>
+      </div>
+      <img class="station" src="img/station-hero.webp" width="1400" height="1400" alt="The Helios station being assembled: hexagonal mirrors float around an open frame, with a receiver held by three arms.">
+      <p class="concept">Concept project. Helios is a fictional company.</p>
+    </section>
+
+    <section class="step mission" aria-labelledby="mission-title">
+      <span class="anchor" id="mission"></span>
+      <div class="step-inner wrap">
+        <div class="step-text">
+          <h2 id="mission-title">A power station above the clouds</h2>
+          <p>On the ground, solar panels stop at night and slow down under clouds. In a high orbit, sunlight is almost constant. Helios wants to collect it there and send it to the places that need electricity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="mirrors-title">
+      <span class="anchor" id="technology"></span>
+      <span class="anchor" id="mirrors"></span>
+      <div class="step-inner wrap">
+        <div class="step-text">
+          <p class="count">Step 1 of 3</p>
+          <h2 id="mirrors-title">The mirrors take their places</h2>
+          <p>The frame opens first. Then 390 mirrors fly to it one by one, from the centre outwards, and lock together into a single dish.</p>
+        </div>
+        <img class="station" src="img/station-open.webp" width="1400" height="1400" loading="lazy" alt="The finished station: the mirrors form one wide hexagonal dish facing the receiver.">
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="receiver-title">
+      <span class="anchor" id="receiver"></span>
+      <div class="step-inner wrap">
+        <div class="step-text">
+          <p class="count">Step 2 of 3</p>
+          <h2 id="receiver-title">The receiver collects the light</h2>
+          <p>Every mirror aims at the same point. The receiver sits there, at the end of three arms, and turns the concentrated light into electricity.</p>
+        </div>
+        <img class="station" src="img/station-gather.webp" width="1400" height="1400" loading="lazy" alt="Orange rays run from the mirrors to the receiver in front of the dish.">
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="ground-title">
+      <span class="anchor" id="ground"></span>
+      <div class="step-inner wrap">
+        <div class="step-text">
+          <p class="count">Step 3 of 3</p>
+          <h2 id="ground-title">The energy reaches the ground</h2>
+          <p>The station turns the electricity into microwaves and beams them down to a field of antennas. The antennas turn the beam back into electricity for the grid.</p>
+        </div>
+        <img class="station" src="img/station-send.webp" width="1400" height="1400" loading="lazy" alt="The station seen from the side: an orange beam leaves its base and lands on a field of antennas.">
+      </div>
+    </section>
+  </div>
+
+  <section class="plan wrap" id="launch-plan" aria-labelledby="plan-title">
+    <div class="head">
+      <h2 id="plan-title">Launch plan</h2>
+      <p>These dates are fictional, like the rest of the project.</p>
+    </div>
+    <ol class="dates">
+      <li><p class="year">2031</p><h3>Ground test</h3><p>A small dish of 36 mirrors is assembled in a hangar and aimed at a lamp.</p></li>
+      <li><p class="year">2033</p><h3>First launch</h3><p>One rocket carries the frame, the receiver and its three arms.</p></li>
+      <li><p class="year">2035</p><h3>Mirror assembly</h3><p>Two more launches bring the 390 mirrors, which lock onto the frame.</p></li>
+      <li><p class="year">2037</p><h3>First beam</h3><p>The station sends energy to a test field of antennas in the desert.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <div class="head">
+      <h2 id="contact-title">Contact</h2>
+      <p>This form is a demo. You can fill it in and press the button, but nothing is sent.</p>
+    </div>
+    <!-- Pas d'attribut name : même sans JavaScript, rien de ce qui est écrit ne quitte la page -->
+    <form class="form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" autocomplete="name" required aria-describedby="name-error" data-missing="Enter your name.">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="email-error" data-missing="Enter your email address." data-wrong="Enter a full email address, like name@example.com.">
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" required aria-describedby="message-error" data-missing="Write a short message."></textarea>
+        <p class="error" id="message-error"></p>
+      </div>
+      <button class="button">Try the form</button>
+      <p class="form-result" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p>Concept project. Helios is a fictional company.</p>
+  <a href="#top">Back to the station</a>
+</footer>
+</body>
+</html>
